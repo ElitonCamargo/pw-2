@@ -36,3 +36,53 @@ function somar_v4($x, $y){
     $resultado =  array_sum($valores);
     return $resultado;
 }
+
+
+function nomeCompleto($nome, $sobreNome):string{
+    return "{$nome} {$sobreNome}";
+}
+
+function opcaoDeEmail($nome, $sobrenome):string{
+    $nome = trim($nome);
+    $sobrenomes = explode(' ',trim($sobrenome));
+    // $ultimoSobrenome = $sobrenomes[count($sobrenomes)-1];
+    // $ultimoSobrenome = end($sobrenomes);
+    $ultimoIndex = array_key_last($sobrenomes);
+    $ultimoSobrenome = $sobrenomes[$ultimoIndex];
+    return strtolower("{$nome}.{$ultimoSobrenome}@aula.com");
+}
+
+function exibirDadosRetangulo($dados){
+    echo '<p> A área do retângulo é'.$dados.'</p>';
+}
+function exibirDadosCubo($dados){
+    echo '<p> A área da base do cubo é '.$dados.'</p>';
+}
+
+
+
+function area($x, $y, $callBack){
+    $resultado = $x * $y;
+    $callBack($resultado);
+}
+
+function impares($acumulador, $valor):float{
+    $resultado = ($valor % 2 !== 0)? $acumulador + $valor:$acumulador;
+    return $resultado;
+}
+function pares($acumulador, $valor):float{
+    $resultado = ($valor % 2 === 0)? $acumulador + $valor:$acumulador;
+    return $resultado;
+}
+function todos($acumulador, $valor):float{
+    return $acumulador + $valor;
+}
+
+function somaDosValores($numero, $funcao){
+    $total = 0;
+    foreach ($numero as $valor) {
+        $total = $funcao($total, $valor);
+    }
+    return $total;
+}
+
